@@ -4,16 +4,11 @@ namespace InternetTechLab1.commands;
 
 public class ResetDataBaseCommand: BaseCommand, ICommand
 {
-    
-    private readonly IDBManager _manager;
 
-    public ResetDataBaseCommand(IDBManager manager)
-    {
-        _manager = manager;
-    }
+    public ResetDataBaseCommand(IDBManager manager): base(manager) {}
     public void Execute()
     {
-        _manager.ResetTables();
+        Manager.ResetTables();
         Console.WriteLine("Tables successfully reseted!");
         End();
     }
