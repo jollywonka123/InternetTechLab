@@ -4,7 +4,7 @@ namespace InternetTechLab1.menu;
 
 public class MainMenu: IMenu
 {
-    private IRouter _router;
+    private readonly IRouter _router;
     
     public MainMenu(IRouter router)
     {
