@@ -1,19 +1,25 @@
 using InternetTechLab1.commands;
+using InternetTechLab1.db;
 
 namespace InternetTechLab1.router;
 
 public class MainRouter: IRouter
 {
-    private IDictionary<string, ICommand> _commands = new Dictionary<string, ICommand>
+    private IDictionary<string, ICommand> _commands;
+
+    public MainRouter(IDBManager manager)
     {
-        {"1", new DataBaseInfoCommand()},
-        {"2", new ResetDataBaseCommand()},
-        {"3", new ApiResponseCommand()},
-        {"4", new ScrapUrlCommand()},
-        {"5", new ShowApiRecordsCommand()},
-        {"6", new ShowScrapingRecordsCommand()},
-        {"0", new ExitCommand()},
-    };
+        _commands = new Dictionary<string, ICommand>
+        {
+            {"1", new DataBaseInfoCommand(manager)},
+            {"2", new ResetDataBaseCommand()},
+            {"3", new ApiResponseCommand()},
+            {"4", new ScrapUrlCommand()},
+            {"5", new ShowApiRecordsCommand()},
+            {"6", new ShowScrapingRecordsCommand()},
+            {"0", new ExitCommand()},
+        };
+    }
     
     public void Invoke(string? input)
     {
@@ -24,8 +30,8 @@ public class MainRouter: IRouter
         else
         {
             Console.WriteLine($"Command \"{input}\" not found");
-            Console.Write("Press Enter to continue...");
-            Console.ReadLine();
+            Console.Write("Press any key to continue...");
+            Console.ReadKey(true);
         }
     }
 }

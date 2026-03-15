@@ -25,8 +25,11 @@ public class MainMenu: IMenu
         Console.WriteLine("\n0. Exit");
         
         Console.Write("> ");
-        var input = Console.ReadLine();
-        _router.Invoke(input);
+        char c = Console.ReadKey().KeyChar;
+        Console.WriteLine();
+        
+        //var input = Console.ReadLine();
+        _router.Invoke(new string(c, 1));
         
     }
 }
