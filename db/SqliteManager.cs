@@ -68,4 +68,10 @@ public class SqliteManager: IDBManager
             Console.WriteLine($"Error while adding scraping table: \"{ex.Message}\"");
         }
     }
+
+    public void ResetTables()
+    {
+        _db.Database.EnsureDeleted();
+        _db.Database.EnsureCreated();
+    }
 }
