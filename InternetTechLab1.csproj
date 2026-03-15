@@ -7,4 +7,11 @@
         <Nullable>enable</Nullable>
     </PropertyGroup>
 
+    <ItemGroup>
+      <Folder Include="api\" />
+      <Folder Include="commands\" />
+      <Folder Include="db\" />
+      <Folder Include="scraper\" />
+    </ItemGroup>
+
 </Project>
