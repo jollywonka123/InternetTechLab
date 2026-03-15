@@ -12,7 +12,7 @@ public class MainRouter: IRouter
         _commands = new Dictionary<string, ICommand>
         {
             {"1", new DataBaseInfoCommand(manager)},
-            {"2", new ResetDataBaseCommand()},
+            {"2", new ResetDataBaseCommand(manager)},
             {"3", new ApiResponseCommand()},
             {"4", new ScrapUrlCommand()},
             {"5", new ShowApiRecordsCommand()},

@@ -2,7 +2,7 @@ using InternetTechLab1.db;
 
 namespace InternetTechLab1.commands;
 
-public class DataBaseInfoCommand: ICommand
+public class DataBaseInfoCommand: BaseCommand, ICommand
 {
     private readonly IDBManager _manager;
 
@@ -14,7 +14,6 @@ public class DataBaseInfoCommand: ICommand
     public void Execute()
     {
         _manager.ShowInfo();
-        Console.Write("Press any key to continue...");
-        Console.ReadKey(true);
+        End();
     }
 }
