@@ -18,16 +18,19 @@ public class ShowApiRecordsCommand: BaseCommand, ICommand
         if (!string.IsNullOrEmpty(input) && uint.TryParse(input, out uint count))
         {
             var apiRecords = _manager.GetLastApiRecords(count);
-            
-            Console.WriteLine("{0,-5} {1,-8} {2,-8} {3,10} {4,10}", "Id", "Base", "Conv", "Rate", "Timestamp");
-            Console.WriteLine(new string('-', 50));
-            foreach (var r in apiRecords)
             {
-                Console.WriteLine("{0,-5} {1,-8} {2,-8} {3,10:F4} {4,10}", r.Id, r.BaseCode, r.ConversationCode, r.Rate, r.Timestamp);
+
+                Console.WriteLine("{0,-5} {1,-8} {2,-8} {3,10} {4,10}", "Id", "Base", "Conv", "Rate", "Timestamp");
+                Console.WriteLine(new string('-', 50));
+                foreach (var r in apiRecords)
+                {
+                    Console.WriteLine("{0,-5} {1,-8} {2,-8} {3,10:F4} {4,10}", r.Id, r.BaseCode, r.ConversationCode,
+                        r.Rate, r.Timestamp);
+                }
             }
         }
         else
-            Console.WriteLine("Records not found");
+            Console.WriteLine("Error while fetching api records");
         End();
     }
 }
