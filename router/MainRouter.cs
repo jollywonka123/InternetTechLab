@@ -13,7 +13,7 @@ public class MainRouter: IRouter
         {
             {"1", new DataBaseInfoCommand(manager)},
             {"2", new ResetDataBaseCommand(manager)},
-            {"3", new ApiResponseCommand()},
+            {"3", new ApiResponseCommand(manager)},
             {"4", new ScrapUrlCommand()},
             {"5", new ShowApiRecordsCommand(manager)},
             {"6", new ShowScrapingRecordsCommand(manager)},
