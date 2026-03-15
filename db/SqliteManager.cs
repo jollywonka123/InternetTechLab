@@ -74,4 +74,23 @@ public class SqliteManager: IDBManager
         _db.Database.EnsureDeleted();
         _db.Database.EnsureCreated();
     }
+
+    public List<ScrapEntity> GetLastScrapingRecords(uint count)
+    {
+        var records = _db.ScrapEntities
+            .OrderByDescending(u => u.Id)
+            .Take((int)count)
+            .ToList();
+        return records;
+    }
+    
+    
+    public List<ExRateEntity> GetLastApiRecords(uint count)
+    {
+        var records = _db.ExRateEntities
+            .OrderByDescending(u => u.Id)
+            .Take((int)count)
+            .ToList();
+        return records;
+    }
 }

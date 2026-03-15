@@ -15,7 +15,7 @@ public class MainRouter: IRouter
             {"2", new ResetDataBaseCommand(manager)},
             {"3", new ApiResponseCommand()},
             {"4", new ScrapUrlCommand()},
-            {"5", new ShowApiRecordsCommand()},
+            {"5", new ShowApiRecordsCommand(manager)},
             {"6", new ShowScrapingRecordsCommand()},
             {"0", new ExitCommand()},
         };
