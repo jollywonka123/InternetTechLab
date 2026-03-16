@@ -16,5 +16,5 @@ public class ScrapEntity
     public string? PText { get; set; }
     
     [MaxLength(200)]
-    public string? FirstLink { get; set; }
+    public string? LastLink { get; set; }
 }

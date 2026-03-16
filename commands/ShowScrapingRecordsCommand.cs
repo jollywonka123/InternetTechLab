@@ -23,7 +23,7 @@ public class ShowScrapingRecordsCommand: BaseCommand, ICommand
                         Truncate(r.Title, 25), 
                         Truncate(r.H1, 20), 
                         Truncate(r.PText, 30), 
-                        Truncate(r.FirstLink, 20));
+                        Truncate(r.LastLink, 20));
                 }
             }
         }

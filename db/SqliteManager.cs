@@ -34,7 +34,7 @@ public class SqliteManager: IDBManager
             Title = title,
             H1 = h1,
             PText = pText,
-            FirstLink = firstLink
+            LastLink = firstLink
         };
 
         try
