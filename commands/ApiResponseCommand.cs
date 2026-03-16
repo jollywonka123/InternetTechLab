@@ -1,6 +1,4 @@
 using InternetTechLab1.db;
-using RestSharp;
-using System.Text.Json;
 using InternetTechLab1.api;
 using InternetTechLab1.api.errors;
 
