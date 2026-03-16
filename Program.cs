@@ -4,10 +4,12 @@ using InternetTechLab1.db;
 using InternetTechLab1.menu;
 using InternetTechLab1.router;
 using INIParser;
+using InternetTechLab1.api;
 
 
 IDBManager manager = new SqliteManager();
-IRouter router = new MainRouter(manager);
+IExApiManager apiManager = new RestExApiManager();
+IRouter router = new MainRouter(manager, apiManager);
 IMenu menu = new MainMenu(router);
 var iniFile = new IniFile("./config.ini");
 string? apiKey = iniFile["API", "Key"];

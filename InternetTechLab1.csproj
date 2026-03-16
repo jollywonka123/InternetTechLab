@@ -8,7 +8,6 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <Folder Include="api\" />
       <Folder Include="scraper\" />
     </ItemGroup>
 
@@ -16,6 +15,7 @@
       <PackageReference Include="INIParser" Version="1.0.4" />
       <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.5" />
       <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.5" />
+      <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
       <PackageReference Include="RestSharp" Version="114.0.0" />
       <PackageReference Include="SQLite" Version="3.13.0" />
     </ItemGroup>

@@ -1,3 +1,4 @@
+using InternetTechLab1.api;
 using InternetTechLab1.commands;
 using InternetTechLab1.db;
 
@@ -7,13 +8,13 @@ public class MainRouter: IRouter
 {
     private IDictionary<string, ICommand> _commands;
 
-    public MainRouter(IDBManager manager)
+    public MainRouter(IDBManager manager, IExApiManager apiManager)
     {
         _commands = new Dictionary<string, ICommand>
         {
             {"1", new DataBaseInfoCommand(manager)},
             {"2", new ResetDataBaseCommand(manager)},
-            {"3", new ApiResponseCommand(manager)},
+            {"3", new ApiResponseCommand(manager, apiManager)},
             {"4", new ScrapUrlCommand()},
             {"5", new ShowApiRecordsCommand(manager)},
             {"6", new ShowScrapingRecordsCommand(manager)},

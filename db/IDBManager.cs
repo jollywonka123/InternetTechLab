@@ -9,4 +9,8 @@ public interface IDBManager
     public List<ExRateEntity> GetLastApiRecords(uint count);
 
     public List<ScrapEntity> GetLastScrapingRecords(uint count);
+
+    public void CreateRecordToApiTable(string baseCode, string conversationCode, double rate, int timestamp);
+
+    public void CreateRecordToScrapingTable(string? title, string? h1, string? pText, string? firstLink);
 }
