@@ -12,18 +12,18 @@ public class ShowScrapingRecordsCommand: BaseCommand, ICommand
         var input = Console.ReadLine();
         if (!string.IsNullOrEmpty(input) && uint.TryParse(input, out uint count))
         {
+            Console.Clear();
+            Console.WriteLine("Last scraping records:\n");
             var apiRecords = Manager.GetLastScrapingRecords(count);
             {
-
-                Console.WriteLine("{0,-5} {1,-25} {2,-20} {3,-30} {4,-20}", "Id", "Title", "H1", "PText", "FirstLink");
-                Console.WriteLine(new string('-', 110));
                 foreach (var r in apiRecords)
                 {
-                    Console.WriteLine("{0,-5} {1,-25} {2,-20} {3,-30} {4,-20}", r.Id, 
-                        Truncate(r.Title, 25), 
-                        Truncate(r.H1, 20), 
-                        Truncate(r.PText, 30), 
-                        Truncate(r.LastLink, 20));
+                    Console.WriteLine($"ID > {r.Id}");
+                    Console.WriteLine($"Title > {r.Title}");
+                    Console.WriteLine($"H1 > {r.H1}");
+                    Console.WriteLine($"Text > {r.PText}");
+                    Console.WriteLine($"Last link > {r.LastLink}");
+                    Console.WriteLine(new string('-', 50));
                 }
             }
         }

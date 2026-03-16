@@ -12,6 +12,7 @@ public class ShowApiRecordsCommand: BaseCommand, ICommand
         var input = Console.ReadLine();
         if (!string.IsNullOrEmpty(input) && uint.TryParse(input, out uint count))
         {
+            Console.Clear();
             var apiRecords = Manager.GetLastApiRecords(count);
             {
 
