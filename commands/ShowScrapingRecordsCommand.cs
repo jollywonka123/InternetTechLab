@@ -31,10 +31,4 @@ public class ShowScrapingRecordsCommand: BaseCommand, ICommand
             Console.WriteLine("Error while fetching api records");
         End();
     }
-
-    private string Truncate(string? value, int maxLength)
-    {
-        if (string.IsNullOrEmpty(value)) return "";
-        return value.Length <= maxLength ? value : value.Substring(0, maxLength - 3) + "...";
-    }
 }
